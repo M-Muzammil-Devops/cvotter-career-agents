@@ -1,0 +1,79 @@
+{
+  "brand": "Sample Employer Jobs",
+  "networks": [
+    {
+      "name": "sample_employer_jobs",
+      "front_man": "jobs_guide",
+      "hocon": "./sample_employer_jobs.network.json",
+      "description": "Ask about the sample roles, cities and requirements on this demo jobs site.",
+      "tags": [
+        "agentified-website",
+        "jobs"
+      ],
+      "sample_queries": [
+        "Which sample jobs are listed?",
+        "What does the Frontend Developer role ask for?",
+        "Show the QA Tester job on the page.",
+        "Can I apply for a real job here?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may call this network."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sample_employer_jobs",
+    "front_man": "jobs_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8a3b12"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sample_employer_jobs",
+        "front_man": "jobs_guide",
+        "aliases": [
+          "sample_employer_jobs",
+          "jobs_guide"
+        ],
+        "url": "sample_employer_jobs"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_jobs_state",
+      "list_open_jobs",
+      "get_job_details",
+      "select_job"
+    ]
+  }
+}

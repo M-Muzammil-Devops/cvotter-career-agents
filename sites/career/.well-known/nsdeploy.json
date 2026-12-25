@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cvotter_career",
+      "front_man": "career_guide",
+      "aliases": [
+        "cvotter_career",
+        "career_guide"
+      ],
+      "url": "cvotter_career"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

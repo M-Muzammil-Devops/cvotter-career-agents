@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CVotter Career Agents: paste a CV and a job ad, see a simple match, and ask a sample employer site about open roles after you agree.">
+    <title>CVotter Career Agents</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top" id="site-name">CVotter Career Agents</a>
+      <nav aria-label="Main">
+        <a href="#workspace">Your CV</a>
+        <a href="#jobs">Sample jobs</a>
+        <a href="#assistant">Ask</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">For job seekers</p>
+        <h1 id="welcome">Check your CV against a job ad, then ask a sample employer site.</h1>
+        <p>Paste your CV and a job ad. The page can score a simple word match and fill a draft CV. The assistant can also ask Sample Employer Jobs about its sample roles, after you agree.</p>
+        <p id="privacy-note" class="note">Your CV stays in this browser tab. A request to the sample employer site must not include your name, email, phone number or the full CV.</p>
+      </section>
+
+      <section id="workspace" class="workspace" aria-labelledby="workspace-heading">
+        <h2 id="workspace-heading">Your CV and job ad</h2>
+        <div class="split">
+          <div>
+            <label for="cv-text">CV text</label>
+            <textarea id="cv-text" rows="12" maxlength="8000" placeholder="Paste your CV here"></textarea>
+            <div class="row">
+              <button type="button" id="sample-cv">Fill a sample CV</button>
+              <button type="button" id="save-cv">Save CV</button>
+            </div>
+          </div>
+          <div>
+            <label for="job-text">Job ad text</label>
+            <textarea id="job-text" rows="12" maxlength="8000" placeholder="Paste a job ad here"></textarea>
+            <div class="row">
+              <button type="button" id="sample-job">Fill a sample job ad</button>
+              <button type="button" id="save-job">Save job ad</button>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" id="score-match">Score the match</button>
+          <button type="button" id="fill-draft">Fill a draft CV</button>
+          <button type="button" id="save-draft">Download the draft</button>
+        </div>
+        <p id="score-note" class="note">The score is a simple word overlap on this page. It is not a hiring decision.</p>
+        <p id="match-result" class="panel">No match score yet.</p>
+        <h3>Draft CV</h3>
+        <pre id="draft-preview" class="panel">No draft yet.</pre>
+        <p id="saved-note">No download yet.</p>
+        <p id="page-status" role="status"></p>
+        <p id="cannot-do" class="note">This site cannot send a real job application, book an interview with a real employer, or promise a job.</p>
+      </section>
+
+      <section id="jobs" aria-labelledby="jobs-heading">
+        <h2 id="jobs-heading">Sample employer site</h2>
+        <p>Sample Employer Jobs is a second agent site in this project. Its listings are made up for the demo.</p>
+        <p><a id="jobs-link" href="http://localhost:8081/">Open Sample Employer Jobs</a></p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask CVotter Career Agents</h2>
+        <p>Ask the assistant to review the saved CV, score the match, fill a draft, or ask Sample Employer Jobs about its sample roles. It asks you before it contacts that site, and before it downloads a draft.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Demo for the Open Agentic Web Challenge. Sample data only. Built for job seekers, including people looking for work in Pakistan.</p>
+    </footer>
+  </body>
+</html>

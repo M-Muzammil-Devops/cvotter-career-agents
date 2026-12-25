@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sample Employer Jobs: made-up roles for the CVotter Career Agents demo. Other agent sites can ask about these sample listings.">
+    <title>Sample Employer Jobs</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top" id="site-name">Sample Employer Jobs</a>
+      <nav aria-label="Main">
+        <a href="#jobs">Open roles</a>
+        <a href="#assistant">Ask</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Sample employer site</p>
+        <h1 id="welcome">Read the sample roles, then ask the jobs assistant.</h1>
+        <p id="demo-note" class="note">These jobs are made up for this demo. They are not real openings, and this site does not take applications.</p>
+        <p id="apply-note">To try a CV against a role, use <a id="career-link" href="http://127.0.0.1:8080/">CVotter Career Agents</a>.</p>
+      </section>
+
+      <section id="jobs" aria-labelledby="jobs-heading">
+        <h2 id="jobs-heading">Sample open roles</h2>
+        <div id="job-list" class="job-list"></div>
+        <h3>Selected job</h3>
+        <pre id="job-detail" class="panel">Pick a sample job to see its requirements.</pre>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Sample Employer Jobs</h2>
+        <p>Ask about the sample roles, cities and requirements on this page. Other agent sites can ask this assistant the same public facts after their visitor agrees.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Demo listings only. No real employer, salary or application is offered here.</p>
+    </footer>
+  </body>
+</html>
