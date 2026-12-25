@@ -1,0 +1,19 @@
+services:
+  career-agents:
+    build: .
+    container_name: cvotter-career-agents
+    ports:
+      - "127.0.0.1:8090:8080"
+      - "127.0.0.1:8091:8081"
+    mem_limit: 64m
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

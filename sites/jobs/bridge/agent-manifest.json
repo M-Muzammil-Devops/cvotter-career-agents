@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "sample_employer_jobs"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

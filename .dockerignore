@@ -1,0 +1,6 @@
+.git
+vendor
+conformance-output
+docs
+*.log
+.DS_Store

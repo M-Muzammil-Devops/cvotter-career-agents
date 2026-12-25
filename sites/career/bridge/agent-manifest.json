@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "cvotter_career"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

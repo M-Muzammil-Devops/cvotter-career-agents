@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "sample_employer_jobs",
+      "front_man": "jobs_guide",
+      "aliases": [
+        "sample_employer_jobs",
+        "jobs_guide"
+      ],
+      "url": "sample_employer_jobs"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
