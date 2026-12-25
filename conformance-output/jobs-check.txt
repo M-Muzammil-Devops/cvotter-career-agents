@@ -18,17 +18,17 @@ Page check: the real request's message sent: "Hello. Please reply in one short s
 Page check:   model request 1 from jobs_guide (6 tools); the check's script answered: its final text.
 Page check: the real request's turn ended: the page showed the answer.
 Page check:   the page sent its request to generativelanguage.googleapis.com, model models/gemini-3.8-flash; the check skipped it, since CONFORMANCE_GEMINI_API_KEY is not set.
-Conformance check, published files: http://localhost:8081/
-Read: http://localhost:8081/agent-manifest.json (200)
-Read: http://localhost:8081/links.json (200)
-Read: http://localhost:8081/sample_employer_jobs.network.json (200)
+Conformance check, published files: http://127.0.0.1:8091/
+Read: http://127.0.0.1:8091/agent-manifest.json (200)
+Read: http://127.0.0.1:8091/links.json (200)
+Read: http://127.0.0.1:8091/sample_employer_jobs.network.json (200)
 
 PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
-          Found http://localhost:8081/agent-manifest.json.
+          Found http://127.0.0.1:8091/agent-manifest.json.
 WARN    S2 site.https: The site uses HTTPS (§3.2, §3.3)
           Uses http on this computer, which is fine for testing. The published site must use https.
 PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
-          http://localhost:8081/agent-manifest.json is a JSON object.
+          http://127.0.0.1:8091/agent-manifest.json is a JSON object.
 PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
           agent-manifest.json sends Access-Control-Allow-Origin "*".
 PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
@@ -39,9 +39,9 @@ PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3
 PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
           The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
 PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
-          http://localhost:8081/links.json is public JSON.
+          http://127.0.0.1:8091/links.json is public JSON.
 PASS    N1 network.read: The network file is public (§3.3)
-          http://localhost:8081/sample_employer_jobs.network.json (200).
+          http://127.0.0.1:8091/sample_employer_jobs.network.json (200).
 PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
           The network file sends Access-Control-Allow-Origin "*".
 PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
@@ -70,7 +70,7 @@ PASS    F1 files.secrets: No API key in the public files (§4)
 PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
           The reference runtime loads it and starts at the front agent.
 
-Page check: http://localhost:8081/ (Chrome/157.0.8103.50, the reference layout)
+Page check: http://127.0.0.1:8091/ (Chrome/157.0.8103.50, the reference layout)
 PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
           The page made 7 model requests for generativelanguage.googleapis.com with the instructions of jobs_guide, and it ran the tool the check asked for. The check's script stood in for the model.
           INFO: The check drove the page with the reference runtime's layout.

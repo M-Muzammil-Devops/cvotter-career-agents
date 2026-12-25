@@ -3,7 +3,7 @@ import { JobsData } from "../jobs-data.js";
 
 class BridgeActions {
   static CALLERS = [
-    "http://127.0.0.1:8080",
+    "https://career.cvotter.com",
   ];
 
   static registerActions(actions) {

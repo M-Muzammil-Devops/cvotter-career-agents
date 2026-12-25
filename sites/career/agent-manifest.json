@@ -26,7 +26,7 @@
     "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
   },
   "allowed_peers": [
-    "http://localhost:8081"
+    "https://jobs.cvotter.com"
   ],
   "peer_policy": {
     "mode": "closed",

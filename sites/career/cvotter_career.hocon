@@ -23,7 +23,7 @@
     },
 
     "link_labels": {
-        "http://localhost:8081/sample_employer_jobs": "Sample Employer Jobs"
+        "https://jobs.cvotter.com/sample_employer_jobs": "Sample Employer Jobs"
     },
 
     "commondefs": {
@@ -98,7 +98,7 @@ How to work:
                 "website_score_match",
                 "website_fill_cv_draft",
                 "career_saver",
-                "http://localhost:8081/sample_employer_jobs"
+                "https://jobs.cvotter.com/sample_employer_jobs"
             ]
         },
         {

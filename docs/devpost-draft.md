@@ -6,7 +6,9 @@ This is draft text for the Open Agentic Web Challenge. It is not submitted.
 
 **Entrant:** Muhammad Muzammil, solo, Pakistan
 
-**Site URL:** not published yet
+**Site URL:** https://career.cvotter.com
+
+**Partner site URL:** https://jobs.cvotter.com
 
 ## Short summary
 
@@ -20,7 +22,7 @@ The sample jobs use cities in Pakistan, such as Lahore, Karachi, and Islamabad, 
 
 ## What it does
 
-On CVotter Career Agents the visitor can:
+On CVotter Career Agents (https://career.cvotter.com) the visitor can:
 
 - Paste a CV and a job ad, or start from the sample text
 - Save that text on the page
@@ -30,7 +32,7 @@ On CVotter Career Agents the visitor can:
 - Ask the career assistant to do the same work
 - Ask the career assistant to contact Sample Employer Jobs, after a consent card
 
-On Sample Employer Jobs the visitor can:
+On Sample Employer Jobs (https://jobs.cvotter.com) the visitor can:
 
 - Read four sample roles
 - Open one role and see its requirements
@@ -50,13 +52,13 @@ Each site is a normal web page with:
 - a chat box
 - AI model settings, so the visitor can paste a key
 
-The career network has two agents. `career_guide` talks to the visitor and can call `career_saver` for a download. It can also call the jobs network by URL after the visitor agrees.
+The career network has two agents. `career_guide` talks to the visitor and can call `career_saver` for a download. It can also call `https://jobs.cvotter.com/sample_employer_jobs` after the visitor agrees.
 
 The jobs network has two agents. `jobs_guide` talks to the visitor and can call `jobs_catalog` for one role's requirements.
 
 Page actions do the real work: read the page, save text, score a match, fill a draft, download a draft, list jobs, and show a job. The download is marked irreversible, so the page asks first.
 
-Public agent files are served with CORS so another site can read them. The jobs site has an action bridge that shares only the public job reads with the career origin.
+Public agent files are served with CORS so another site can read them. The jobs site has an action bridge that shares only the public job reads with https://career.cvotter.com.
 
 The chat uses the visitor's own Gemini key. The key stays in the browser and goes only to Gemini.
 
@@ -64,10 +66,11 @@ The chat uses the visitor's own Gemini key. The key stays in the browser and goe
 
 - HTML, CSS, and JavaScript
 - The Open Agentic Web MVP spec and the reference runtime from `cognizant-ai-labs/agentic-web`
-- Two local sites on different host names, so their browser storage stays apart
+- Two sites on different host names, so their browser storage stays apart
+- Docker and nginx, so both static sites can run on one small server
 - The official Stage 1 checker, `conformance/check_site.mjs`
 
-Both sites pass the Stage 1 checker on this computer. The checker skipped the real Gemini request because no checker key was set. A free Gemini key can be added later to confirm that Gemini accepts the page request.
+Both sites pass the Stage 1 checker on the local Docker ports. The checker skipped the real Gemini request because no checker key was set. A free Gemini key can be added later to confirm that Gemini accepts the page request.
 
 ## Challenges
 
@@ -75,10 +78,10 @@ Both sites pass the Stage 1 checker on this computer. The checker skipped the re
 - A partner call must ask first, and the request must stay free of private CV details.
 - A download must ask first, and it must refuse a stale page version.
 - The public files must stay free of API keys.
+- nginx must send the same CORS and worker headers as the Pages `_headers` files.
 
 ## What is not done yet
 
-- The sites are not deployed.
 - The Devpost form is not submitted.
 - The demo video is not recorded.
 - Judges cannot chat until they paste a key, unless a free publisher key proxy is added later.
@@ -89,4 +92,4 @@ An agent site is useful when the page itself can do the work, and when a second 
 
 ## Built with
 
-HTML, CSS, JavaScript, Gemini API free tier, Open Agentic Web reference runtime
+HTML, CSS, JavaScript, Docker, nginx, Gemini API free tier, Open Agentic Web reference runtime

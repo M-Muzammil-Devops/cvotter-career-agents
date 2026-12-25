@@ -6,8 +6,8 @@ You can say the words in your own way. The times below are a guide.
 
 ## Before you record
 
-1. Start both sites with `./scripts/serve-both.sh`.
-2. Open http://127.0.0.1:8080/ and http://localhost:8081/.
+1. Start both sites with `docker compose up -d --build`.
+2. Open https://career.cvotter.com and https://jobs.cvotter.com. For a local check, use http://127.0.0.1:8090/ and http://127.0.0.1:8091/.
 3. If you want the chat to answer, paste a free Gemini key in AI model settings, then hide the settings panel. Do not leave the key visible.
 4. Use a fresh browser profile if an old key is already saved.
 
@@ -41,7 +41,7 @@ Say: "The request asks only about public sample jobs. It does not send my CV."
 
 **1:15 to 1:40 — the second site**
 
-Open http://localhost:8081/.
+Open https://jobs.cvotter.com.
 
 "This is Sample Employer Jobs. The roles are made up for the demo. I can open a role, and the jobs assistant can explain its requirements."
 
